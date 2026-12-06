@@ -49,7 +49,13 @@ const ranked = all.filter(p => p.data.rank).sort((a,b) => (a.data.rank! - b.data
         const res = await pf.search(q, { language: lang });
         const top = await Promise.all(res.results.slice(0, 6).map((r) => r.data()));
         if (!top.length) { box.innerHTML = '<p class="nores">' + esc(emptyMsg) + '</p>'; return; }
-        box.innerHTML = top.map((r) => '<a class="card" href="' + esc(r.url) + '"><h3>' + esc((r.meta && r.meta.title) || r.url) + '</h3><p>' + esc((r.excerpt || '').replace(/<[^>]+>/g, '').slice(0, 110)) + '</p></a>').join('');
+        box.innerHTML = top.map((r) => {
+          const parts = String(r.url).split('/').filter(Boolean);
+          const slug = parts[parts.length - 1] || '';
+          const isPrompt = parts.indexOf('prompts') !== -1;
+          const img = isPrompt ? '<img class="thumb" src="' + esc(base + 'examples/' + slug + '.jpg') + '" alt="" loading="lazy" onerror="this.remove()" />' : '';
+          return '<a class="card" href="' + esc(r.url) + '">' + img + '<h3>' + esc((r.meta && r.meta.title) || r.url) + '</h3><p>' + esc((r.excerpt || '').replace(/<[^>]+>/g, '').slice(0, 110)) + '</p></a>';
+        }).join('');
       } catch (e) { box.innerHTML = '<p class="nores">' + esc(emptyMsg) + '</p>'; console.warn('search failed', e); }
     }, 180);
   });
