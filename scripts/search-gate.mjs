@@ -1,10 +1,9 @@
 #!/usr/bin/env node
-// بوابة البحث العربي: 20 استعلامًا، النجاح = 18/20 على الأقل، + عزل اللغة.
+// بوابة البحث: عربي 20 استعلامًا (≥18) + إنجليزي 10 استعلامات (≥8) + عزل اللغة.
 import fs from 'node:fs';
 import path from 'node:path';
 
 const root = process.cwd();
-const dir = path.join(root, 'src/content/prompts/ar');
 const syn = JSON.parse(fs.readFileSync(path.join(root, 'src/data/synonyms.ar.json'), 'utf8'));
 
 const norm = (s) => (s || '')
@@ -13,7 +12,6 @@ const norm = (s) => (s || '')
   .replace(/[^\p{L}\p{N}\s]/gu, ' ')
   .toLowerCase();
 
-// توسيع المرادفات: كل كلمة تنضم لمجموعتها
 const groups = new Map();
 for (const [, words] of Object.entries(syn)) {
   const ns = words.map(norm);
@@ -24,21 +22,26 @@ for (const [, words] of Object.entries(syn)) {
 }
 const expand = (term) => groups.has(term) ? [...groups.get(term)] : [term];
 
-const docs = fs.readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => {
-  const raw = fs.readFileSync(path.join(dir, f), 'utf8');
-  const fm = raw.split(/^---$/m)[1] || '';
-  const title = (fm.match(/^title:\s*(.+)$/m) || [])[1] || '';
-  const summary = (fm.match(/^summary:\s*(.+)$/m) || [])[1] || '';
-  const body = raw.split(/^---$/m).slice(2).join('---');
-  return { slug: f.replace(/\.md$/, ''), title: norm(title), summary: norm(summary), body: norm(body) };
-});
+function loadDir(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => {
+    const raw = fs.readFileSync(path.join(dir, f), 'utf8');
+    const fm = raw.split(/^---$/m)[1] || '';
+    const title = (fm.match(/^title:\s*(.+)$/m) || [])[1] || '';
+    const summary = (fm.match(/^summary:\s*(.+)$/m) || [])[1] || '';
+    const body = raw.split(/^---$/m).slice(2).join('---');
+    return { slug: f.replace(/\.md$/, ''), title: norm(title), summary: norm(summary), body: norm(body) };
+  });
+}
 
-function search(q) {
+const docs = { ar: loadDir(path.join(root, 'src/content/prompts/ar')), en: loadDir(path.join(root, 'src/content/prompts/en')) };
+
+function search(lang, q) {
   const terms = norm(q).split(/\s+/).filter(Boolean);
-  const scored = docs.map((d) => {
+  return docs[lang].map((d) => {
     let s = 0;
     for (const t of terms) {
-      for (const v of expand(t)) {
+      for (const v of (lang === 'ar' ? expand(t) : [t])) {
         if (!v) continue;
         if (d.title.includes(v)) s += 6;
         if (d.summary.includes(v)) s += 3;
@@ -47,10 +50,9 @@ function search(q) {
     }
     return { slug: d.slug, s };
   }).filter((x) => x.s > 0).sort((a, b) => b.s - a.s);
-  return scored;
 }
 
-const QUERIES = [
+const AR = [
   ['صورة بورتريه سينمائي', 'img-portrait-cinematic-01'],
   ['بورترية بإضاءة جانبية دافئة', 'img-portrait-cinematic-01'],
   ['لوجو كوفي', 'img-logo-kufi-01'],
@@ -73,25 +75,43 @@ const QUERIES = [
   ['كاروسيل سوشيال', 'mkt-social-carousel-01'],
 ];
 
-let pass = 0;
-const rows = [];
-for (const [q, expected] of QUERIES) {
-  const res = search(q);
-  const rank = res.findIndex((r) => r.slug === expected) + 1;
-  const ok = rank > 0 && rank <= 3;
-  if (ok) pass++;
-  rows.push({ q, expected, rank, top: res.slice(0, 3).map((r) => r.slug).join(' | ') });
+const EN = [
+  ['cinematic portrait side light', 'img-portrait-cinematic-01'],
+  ['black and white portrait', 'img-cinematic-bw-01'],
+  ['logo mark kufi geometry', 'img-logo-kufi-01'],
+  ['product turntable 360', 'video-product-spin-01'],
+  ['reel hook vertical', 'video-reel-hook-01'],
+  ['warm voiceover read', 'audio-voiceover-warm-01'],
+  ['security review payment function', 'code-review-security-02'],
+  ['sql query from question', 'code-sql-01'],
+  ['meeting notes owners dates', 'text-meeting-notes-01'],
+  ['launch plan two weeks', 'mkt-launch-plan-01'],
+];
+
+function run(label, lang, queries, need) {
+  let pass = 0;
+  for (const [q, expected] of queries) {
+    const res = search(lang, q);
+    const rank = res.findIndex((r) => r.slug === expected) + 1;
+    const ok = rank > 0 && rank <= 3;
+    if (ok) pass++;
+    console.log(`${ok ? 'PASS' : 'FAIL'}  [${label}] ${q}  ->  ${expected} @${rank}   [${res.slice(0, 3).map((r) => r.slug).join(' | ')}]`);
+  }
+  console.log(`${label}: ${pass}/${queries.length} (need >= ${need})`);
+  return { pass, ok: pass >= need };
 }
 
-// عزل اللغة: لا برومبتات عربية داخل /en/
-const enDir = path.join(root, 'dist/en/prompts');
-const enCount = fs.existsSync(enDir) ? fs.readdirSync(enDir).length : 0;
-const arCount = fs.existsSync(path.join(root, 'dist/prompts')) ? fs.readdirSync(path.join(root, 'dist/prompts')).length : 0;
-const isoOk = enCount === 0;
+const arRes = run('ar', 'ar', AR, 18);
+const enRes = run('en', 'en', EN, 8);
 
-for (const r of rows) console.log(`${r.rank > 0 && r.rank <= 3 ? 'PASS' : 'FAIL'}  ${r.q}  →  ${r.expected} @${r.rank}   [${r.top}]`);
-console.log(`\nqueries passed: ${pass}/20 (need >= 18)`);
-console.log(`language isolation: ar pages ${arCount}, en pages ${enCount} → ${isoOk ? 'OK' : 'LEAK'}`);
-const ok = pass >= 18 && isoOk && arCount === 40;
+// عزل اللغة على الصفحات المبنية
+const dist = path.join(root, 'dist');
+const countDirs = (p) => (fs.existsSync(p) ? fs.readdirSync(p).filter((d) => fs.statSync(path.join(p, d)).isDirectory()).length : 0);
+const arPages = countDirs(path.join(dist, 'prompts'));
+const enPages = countDirs(path.join(dist, 'en/prompts'));
+const isoOk = arPages === 40 && enPages === 40;
+console.log(`pages: ar ${arPages}, en ${enPages} -> ${isoOk ? 'OK' : 'MISMATCH'}`);
+
+const ok = arRes.ok && enRes.ok && isoOk;
 console.log(ok ? 'GATE: PASS' : 'GATE: FAIL');
 process.exit(ok ? 0 : 1);

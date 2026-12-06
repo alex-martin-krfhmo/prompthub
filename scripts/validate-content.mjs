@@ -22,7 +22,8 @@ for (const lang of langs) {
     for (const k of required) if (!new RegExp(`^${k}:`, 'm').test(fm)) errors.push(`${lang}/${f}: missing ${k}`);
     const id = (fm.match(/^id:\s*(\S+)/m) || [])[1];
     if (id !== f.replace(/\.md$/, '')) errors.push(`${lang}/${f}: id "${id}" does not match filename`);
-    if (ids.has(id)) errors.push(`${lang}/${f}: duplicate id ${id}`); else ids.set(id, lang);
+    const key = lang + '/' + id;
+    if (ids.has(key)) errors.push(`${lang}/${f}: duplicate id ${id}`); else ids.set(key, lang);
     if (!/^lang:\s*(ar|en)$/m.test(fm)) errors.push(`${lang}/${f}: bad lang`);
     const cat = (fm.match(/^category:\s*(\S+)/m) || [])[1];
     if (!cats.includes(cat)) errors.push(`${lang}/${f}: bad category ${cat}`);
@@ -34,8 +35,10 @@ for (const lang of langs) {
     }
     const vars = [...body.matchAll(/\{\{([a-z][a-z0-9_]*)\}\}/g)].map(x => x[1]);
     for (const v of new Set(vars)) if (!new RegExp(`name:\\s*${v}\\b`).test(fm)) errors.push(`${lang}/${f}: variable {{${v}}} not declared`);
-    const sections = ['## الدور','## المهمة','## السياق','## القواعد','## شكل المخرج','## معيار الجودة'];
-    if (lang === 'ar') for (const s of sections) if (!body.includes(s)) errors.push(`${lang}/${f}: missing section ${s}`);
+    const sectionsAr = ['## الدور','## المهمة','## السياق','## القواعد','## شكل المخرج','## معيار الجودة'];
+    const sectionsEn = ['## Role','## Task','## Context','## Rules','## Output shape','## Quality check'];
+    const sections = lang === 'ar' ? sectionsAr : sectionsEn;
+    for (const s of sections) if (!body.includes(s)) errors.push(`${lang}/${f}: missing section ${s}`);
     const tags = (fm.match(/^tags:\s*\[(.*)\]/m) || [])[1];
     if (tags) { const n = tags.split(',').length; if (n < 3 || n > 8) errors.push(`${lang}/${f}: tags ${n}`); }
   }
