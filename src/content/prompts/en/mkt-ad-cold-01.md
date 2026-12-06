@@ -20,6 +20,7 @@ variables:
     required: true
 
 tags: ["ads", "cold-audience", "script", "copywriting"]
+rank: 5
 image: /examples/mkt-ad-cold-01.jpg
 tested: false
 updated: 2026-12-06

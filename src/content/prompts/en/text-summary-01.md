@@ -20,6 +20,7 @@ variables:
     required: true
 
 tags: ["summary", "compression", "facts", "editing"]
+rank: 8
 image: /examples/text-summary-01.jpg
 tested: false
 updated: 2026-12-06

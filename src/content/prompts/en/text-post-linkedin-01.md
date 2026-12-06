@@ -20,6 +20,7 @@ variables:
     required: true
 
 tags: ["linkedin", "post", "professional", "short-form"]
+rank: 12
 image: /examples/text-post-linkedin-01.jpg
 tested: false
 updated: 2026-12-06

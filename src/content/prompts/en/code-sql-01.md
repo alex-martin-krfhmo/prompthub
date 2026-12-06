@@ -20,6 +20,7 @@ variables:
     required: true
 
 tags: ["sql", "query", "data", "reporting"]
+rank: 14
 image: /examples/code-sql-01.jpg
 tested: false
 updated: 2026-12-06

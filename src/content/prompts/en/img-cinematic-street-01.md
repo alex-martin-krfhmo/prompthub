@@ -20,6 +20,7 @@ variables:
     required: true
 
 tags: ["street", "dusk", "anamorphic", "wet-ground"]
+rank: 17
 image: /examples/img-cinematic-street-01.jpg
 tested: false
 updated: 2026-12-06

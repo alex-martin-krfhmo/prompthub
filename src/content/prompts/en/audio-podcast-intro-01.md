@@ -20,6 +20,7 @@ variables:
     required: true
 
 tags: ["podcast", "intro", "cold-open", "audio"]
+rank: 15
 image: /examples/audio-podcast-intro-01.jpg
 tested: false
 updated: 2026-12-06

@@ -20,6 +20,7 @@ variables:
     required: true
 
 tags: ["notes", "meeting", "actions", "record"]
+rank: 16
 image: /examples/text-meeting-notes-01.jpg
 tested: false
 updated: 2026-12-06

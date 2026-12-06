@@ -20,6 +20,7 @@ variables:
     required: true
 
 tags: ["thumbnail", "high-contrast", "portrait", "youtube"]
+rank: 13
 image: /examples/img-thumbnail-youtube-01.jpg
 tested: false
 updated: 2026-12-06

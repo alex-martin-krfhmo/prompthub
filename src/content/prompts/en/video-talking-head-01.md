@@ -20,6 +20,7 @@ variables:
     required: true
 
 tags: ["talking-head", "interview", "setup", "audio"]
+rank: 11
 image: /examples/video-talking-head-01.jpg
 tested: false
 updated: 2026-12-06

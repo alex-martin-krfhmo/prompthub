@@ -20,6 +20,7 @@ variables:
     required: true
 
 tags: ["seo", "titles", "meta", "search"]
+rank: 19
 image: /examples/mkt-seo-title-01.jpg
 tested: false
 updated: 2026-12-06

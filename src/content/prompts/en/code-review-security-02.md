@@ -20,6 +20,7 @@ variables:
     required: true
 
 tags: ["security", "code-review", "payments", "risks"]
+rank: 4
 image: /examples/code-review-security-02.jpg
 tested: false
 updated: 2026-12-06

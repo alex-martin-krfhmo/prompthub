@@ -20,6 +20,7 @@ variables:
     required: true
 
 tags: ["cv", "resume", "bullets", "achievements"]
+rank: 20
 image: /examples/text-cv-bullets-01.jpg
 tested: false
 updated: 2026-12-06

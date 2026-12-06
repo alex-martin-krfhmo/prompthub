@@ -20,6 +20,7 @@ variables:
     required: true
 
 tags: ["logo", "kufi", "vector", "one-colour"]
+rank: 10
 image: /examples/img-logo-kufi-01.jpg
 tested: false
 updated: 2026-12-06

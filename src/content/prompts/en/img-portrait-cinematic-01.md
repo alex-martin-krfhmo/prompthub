@@ -24,6 +24,7 @@ variables:
     required: true
 
 tags: ["portrait", "cinematic", "side-light", "film-grain"]
+rank: 1
 image: /examples/img-portrait-cinematic-01.jpg
 tested: false
 updated: 2026-12-06

@@ -20,6 +20,7 @@ variables:
     required: true
 
 tags: ["voiceover", "tts", "narration", "warm"]
+rank: 6
 image: /examples/audio-voiceover-warm-01.jpg
 tested: false
 updated: 2026-12-06

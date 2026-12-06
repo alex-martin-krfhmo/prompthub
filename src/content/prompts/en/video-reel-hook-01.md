@@ -20,6 +20,7 @@ variables:
     required: true
 
 tags: ["reel", "vertical", "hook", "short-form"]
+rank: 2
 image: /examples/video-reel-hook-01.jpg
 tested: false
 updated: 2026-12-06

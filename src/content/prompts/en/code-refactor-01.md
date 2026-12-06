@@ -20,6 +20,7 @@ variables:
     required: true
 
 tags: ["refactor", "functions", "behaviour", "legacy"]
+rank: 9
 image: /examples/code-refactor-01.jpg
 tested: false
 updated: 2026-12-06

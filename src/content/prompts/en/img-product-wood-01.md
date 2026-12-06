@@ -20,6 +20,7 @@ variables:
     required: true
 
 tags: ["product", "studio", "cream", "soft-shadow"]
+rank: 7
 image: /examples/img-product-wood-01.jpg
 tested: false
 updated: 2026-12-06

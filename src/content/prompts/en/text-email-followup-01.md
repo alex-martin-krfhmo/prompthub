@@ -24,6 +24,7 @@ variables:
     required: true
 
 tags: ["email", "follow-up", "meeting", "business"]
+rank: 3
 image: /examples/text-email-followup-01.jpg
 tested: false
 updated: 2026-12-06

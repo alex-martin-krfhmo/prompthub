@@ -20,6 +20,7 @@ variables:
     required: true
 
 tags: ["product", "turntable", "loop", "studio"]
+rank: 18
 image: /examples/video-product-spin-01.jpg
 tested: false
 updated: 2026-12-06
