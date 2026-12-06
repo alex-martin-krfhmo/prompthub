@@ -6,6 +6,6 @@ export function getStaticPaths() { return categoryKeys.map(c => ({ params: { cat
 const { category } = Astro.params as any;
 const cat = categories[category as keyof typeof categories];
 ---
-<Base lang="ar" title={`برومبتات ${cat.ar} — prompthub`} description={cat.descAr}>
+<Base indexable={false} lang="ar" title={`برومبتات ${cat.ar} — prompthub`} description={cat.descAr}>
   <Category lang="ar" category={category} tool={Astro.url.searchParams.get('tool') ?? ''} />
 </Base>
