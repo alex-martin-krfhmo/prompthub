@@ -12,6 +12,7 @@ variables:
   - { name: role, label: "الوظيفة", example: "مسؤول تسويق", required: true }
   - { name: facts, label: "الأرقام", example: "زودت المتابعين 30%", required: true }
 tags: ["سيرة ذاتية", "cv", "وظيفة", "نقاط"]
+image: /examples/text-cv-bullets-01.jpg
 tested: false
 updated: 2026-12-06
 rank: 20

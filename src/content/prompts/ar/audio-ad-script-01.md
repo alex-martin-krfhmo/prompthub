@@ -12,6 +12,7 @@ variables:
   - { name: product, label: "المنتج", example: "تطبيق توصيل", required: true }
   - { name: action, label: "الخطوة", example: "حمّل التطبيق", required: true }
 tags: ["إعلان", "صوت", "راديو", "نص"]
+image: /examples/audio-ad-script-01.jpg
 tested: false
 updated: 2026-12-06
 featured: false

@@ -11,6 +11,7 @@ dialect: egyptian
 variables:
   - { name: dish, label: "الطبق", example: "طبق كشري", required: true }
 tags: ["طعام", "مطعم", "منيو", "تصوير", "food"]
+image: /examples/img-menu-food-01.jpg
 tested: false
 updated: 2026-12-06
 featured: false

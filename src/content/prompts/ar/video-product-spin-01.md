@@ -11,6 +11,7 @@ dialect: msa
 variables:
   - { name: product, label: "المنتج", example: "ساعة يد", required: true }
 tags: ["منتج", "دوران", "متجر", "فيديو"]
+image: /examples/video-product-spin-01.jpg
 tested: false
 updated: 2026-12-06
 rank: 18

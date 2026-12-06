@@ -12,6 +12,7 @@ variables:
   - { name: product, label: "المنتج", example: "تطبيق فواتير", required: true }
   - { name: pain, label: "المشكلة", example: "الفواتير المتأخرة", required: true }
 tags: ["إعلان", "كوبي", "تسويق", "منتج"]
+image: /examples/mkt-ad-cold-01.jpg
 tested: false
 updated: 2026-12-06
 rank: 5

@@ -11,6 +11,7 @@ dialect: msa
 variables:
   - { name: endpoint, label: "الوظيفة", example: "إنشاء طلب", required: true }
 tags: ["api", "عقد", "تصميم", "كود"]
+image: /examples/code-api-contract-01.jpg
 tested: false
 updated: 2026-12-06
 featured: false

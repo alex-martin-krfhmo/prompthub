@@ -11,6 +11,7 @@ dialect: any
 variables:
   - { name: model, label: "السيارة", example: "سيدان سوداء", required: true }
 tags: ["سيارة", "ليل", "نيون", "انعكاس", "car"]
+image: /examples/img-car-night-01.jpg
 tested: false
 updated: 2026-12-06
 featured: false

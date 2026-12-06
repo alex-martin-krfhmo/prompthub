@@ -11,6 +11,7 @@ dialect: egyptian
 variables:
   - { name: line, label: "الجملة", example: "الحساب ده بيشتغل لوحده", required: true }
 tags: ["تحدث", "ليب سينك", "فيديو", "avatar"]
+image: /examples/video-talking-head-01.jpg
 tested: false
 updated: 2026-12-06
 rank: 11

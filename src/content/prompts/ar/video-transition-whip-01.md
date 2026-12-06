@@ -12,6 +12,7 @@ variables:
   - { name: from_scene, label: "المشهد الأول", example: "غرفة مكتب", required: true }
   - { name: to_scene, label: "المشهد الثاني", example: "شارع", required: true }
 tags: ["انتقال", "مونتاج", "كاميرا", "فيديو"]
+image: /examples/video-transition-whip-01.jpg
 tested: false
 updated: 2026-12-06
 featured: false

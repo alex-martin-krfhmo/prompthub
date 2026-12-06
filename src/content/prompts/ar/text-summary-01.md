@@ -11,6 +11,7 @@ dialect: msa
 variables:
   - { name: text, label: "النص", example: "النص المراد تلخيصه", required: true }
 tags: ["ملخص", "تلخيص", "قراءة", "نص"]
+image: /examples/text-summary-01.jpg
 tested: false
 updated: 2026-12-06
 rank: 8

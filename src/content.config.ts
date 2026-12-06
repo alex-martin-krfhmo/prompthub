@@ -25,6 +25,7 @@ const prompts = defineCollection({
       required: z.boolean(),
     })).default([]),
     tags: z.array(z.string().min(2)).min(3).max(8),
+    image: z.string().optional(),
     tested: z.boolean().default(false),
     example: z.object({
       model: z.string().min(2),

@@ -11,6 +11,7 @@ dialect: any
 variables:
   - { name: city, label: "المدينة", example: "الإسكندرية", required: false }
 tags: ["b-roll", "مدينة", "لقطات", "فيديو"]
+image: /examples/video-broll-city-01.jpg
 tested: false
 updated: 2026-12-06
 featured: false

@@ -12,6 +12,7 @@ variables:
   - { name: code, label: "الكود", example: "الدالة", required: true }
   - { name: lang, label: "اللغة", example: "TypeScript", required: false }
 tags: ["كود", "تحسين", "ريفاكتور", "دالة"]
+image: /examples/code-refactor-01.jpg
 tested: false
 updated: 2026-12-06
 rank: 9

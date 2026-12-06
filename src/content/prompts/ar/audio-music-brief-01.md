@@ -11,6 +11,7 @@ dialect: msa
 variables:
   - { name: scene, label: "المشهد", example: "مواجهة في أطلال", required: true }
 tags: ["موسيقى", "بريف", "مشهد", "فيلم"]
+image: /examples/audio-music-brief-01.jpg
 tested: false
 updated: 2026-12-06
 featured: false

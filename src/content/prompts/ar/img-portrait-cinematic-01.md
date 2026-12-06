@@ -12,6 +12,7 @@ variables:
   - { name: subject, label: "الشخص", example: "رجل في الأربعين بملامح هادئة", required: true }
   - { name: light_color, label: "لون الإضاءة", example: "برتقالي دافئ", required: false }
 tags: ["بورتريه", "صوره شخصيه", "سينمائي", "إضاءة", "cinematic"]
+image: /examples/img-portrait-cinematic-01.jpg
 tested: false
 updated: 2026-12-06
 rank: 1

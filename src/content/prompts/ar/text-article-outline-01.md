@@ -11,6 +11,7 @@ dialect: msa
 variables:
   - { name: idea, label: "الفكرة", example: "كيف تختار أداة ذكاء اصطناعي", required: true }
 tags: ["مقال", "مخطط", "كتابة", "محتوى"]
+image: /examples/text-article-outline-01.jpg
 tested: false
 updated: 2026-12-06
 featured: false

@@ -11,6 +11,7 @@ dialect: any
 variables:
   - { name: role, label: "الصفة", example: "مصمم", required: true }
 tags: ["أفاتار", "شخصية", "مسطح", "بروفايل", "avatar"]
+image: /examples/img-avatar-flat-01.jpg
 tested: false
 updated: 2026-12-06
 featured: false

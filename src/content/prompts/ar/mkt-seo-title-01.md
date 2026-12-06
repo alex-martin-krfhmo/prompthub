@@ -12,6 +12,7 @@ variables:
   - { name: topic, label: "الموضوع", example: "اختيار أداة ذكاء اصطناعي", required: true }
   - { name: keyword, label: "الكلمة", example: "أدوات الذكاء الاصطناعي", required: true }
 tags: ["سيو", "عنوان", "وصف", "بحث"]
+image: /examples/mkt-seo-title-01.jpg
 tested: false
 updated: 2026-12-06
 rank: 19

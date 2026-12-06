@@ -12,6 +12,7 @@ variables:
   - { name: schema, label: "الجداول", example: "الطلبات والعملاء", required: true }
   - { name: metric, label: "المطلوب", example: "إجمالي المبيعات", required: true }
 tags: ["sql", "قاعدة بيانات", "تقرير", "كود"]
+image: /examples/code-sql-01.jpg
 tested: false
 updated: 2026-12-06
 rank: 14

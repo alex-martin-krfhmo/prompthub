@@ -12,6 +12,7 @@ variables:
   - { name: text, label: "النص", example: "النص العربي", required: true }
   - { name: tone, label: "النبرة", example: "رسمية", required: false }
 tags: ["ترجمة", "إنجليزي", "نص", "لغة"]
+image: /examples/text-translate-ar-en-01.jpg
 tested: false
 updated: 2026-12-06
 featured: false

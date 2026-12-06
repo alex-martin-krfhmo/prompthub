@@ -5,7 +5,7 @@ export const ui = {
   ar: {
     siteName: 'prompthub', tagline: 'برومبتات عربية مجرّبة',
     search: 'ابحث في البرومبتات', searchPh: 'ابحث: صورة بورتريه، فيديو ريل، إيميل متابعة…',
-    copy: 'انسخ البرومبت', copied: 'اتنسخ', fill: 'عبّي المتغيرات', copyHint: 'النص بينسخ زي ما هو',
+    copy: 'انسخ البرومبت', copied: 'اتنسخ', fill: 'عبّي المتغيرات', copyHint: 'النص بينسخ زي ما هو', clear: 'امسح', illustrative: 'صورة توضيحية للفكرة، مش مخرج حقيقي للبرومبت.',
     categories: 'التصنيفات', latest: 'آخر الإضافات', top: 'أفضل 20', start: 'ابدأ هنا', about: 'عن الموقع',
     allPrompts: 'كل البرومبتات', mostUsed: 'الأكثر استخدامًا', dialect: 'اللهجة', tool: 'الأداة', all: 'الكل',
     variables: 'المتغيرات', example: 'مثال المخرج', testedOn: 'اتجرب في', settings: 'الإعدادات',
@@ -20,7 +20,7 @@ export const ui = {
   en: {
     siteName: 'prompthub', tagline: 'Tested Arabic prompts',
     search: 'Search prompts', searchPh: 'Search: portrait, reel, follow-up email…',
-    copy: 'Copy prompt', copied: 'Copied', fill: 'Fill variables', copyHint: 'Copies the raw text',
+    copy: 'Copy prompt', copied: 'Copied', fill: 'Fill variables', copyHint: 'Copies the raw text', clear: 'Clear', illustrative: 'Illustrative image, not a real output of this prompt.',
     categories: 'Categories', latest: 'Latest', top: 'Top 20', start: 'Start here', about: 'About',
     allPrompts: 'All prompts', mostUsed: 'Most used', dialect: 'Dialect', tool: 'Tool', all: 'All',
     variables: 'Variables', example: 'Example output', testedOn: 'Tested on', settings: 'Settings',

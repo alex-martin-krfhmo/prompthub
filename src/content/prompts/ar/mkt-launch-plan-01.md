@@ -11,6 +11,7 @@ dialect: egyptian
 variables:
   - { name: product, label: "المنتج", example: "مكتبة برومبتات", required: true }
 tags: ["إطلاق", "خطة", "تسويق", "منتج"]
+image: /examples/mkt-launch-plan-01.jpg
 tested: false
 updated: 2026-12-06
 featured: false

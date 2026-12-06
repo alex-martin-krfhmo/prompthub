@@ -11,6 +11,7 @@ dialect: egyptian
 variables:
   - { name: role, label: "الصفة", example: "صاحب متجر", required: true }
 tags: ["شهادة", "عميل", "مكتب", "فيديو"]
+image: /examples/video-testimonial-01.jpg
 tested: false
 updated: 2026-12-06
 featured: false

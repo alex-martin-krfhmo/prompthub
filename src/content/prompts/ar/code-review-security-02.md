@@ -11,6 +11,7 @@ dialect: msa
 variables:
   - { name: code, label: "الكود", example: "دالة الدفع", required: true }
 tags: ["كود", "مراجعة", "أمن", "دفع", "review"]
+image: /examples/code-review-security-02.jpg
 tested: false
 updated: 2026-12-06
 rank: 4

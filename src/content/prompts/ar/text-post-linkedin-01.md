@@ -12,6 +12,7 @@ variables:
   - { name: story, label: "الموقف", example: "رفضت مشروعًا", required: true }
   - { name: lesson, label: "الدرس", example: "السعر مش المشكلة", required: true }
 tags: ["لينكدإن", "بوست", "تجربة", "محتوى"]
+image: /examples/text-post-linkedin-01.jpg
 tested: false
 updated: 2026-12-06
 rank: 12

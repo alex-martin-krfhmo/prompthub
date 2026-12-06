@@ -12,6 +12,7 @@ variables:
   - { name: name, label: "الاسم", example: "مكتبة", required: true }
   - { name: sector, label: "المجال", example: "تعليم", required: false }
 tags: ["شعار", "لوجو", "كوفي", "هوية", "logo"]
+image: /examples/img-logo-kufi-01.jpg
 tested: false
 updated: 2026-12-06
 rank: 10

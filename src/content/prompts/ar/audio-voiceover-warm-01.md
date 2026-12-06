@@ -11,6 +11,7 @@ dialect: egyptian
 variables:
   - { name: topic, label: "الموضوع", example: "تنظيم المهام", required: true }
 tags: ["تعليق صوتي", "فويس", "ريل", "صوت"]
+image: /examples/audio-voiceover-warm-01.jpg
 tested: false
 updated: 2026-12-06
 rank: 6

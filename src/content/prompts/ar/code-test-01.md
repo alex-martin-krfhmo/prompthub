@@ -12,6 +12,7 @@ variables:
   - { name: code, label: "الكود", example: "الدالة", required: true }
   - { name: framework, label: "الإطار", example: "Vitest", required: false }
 tags: ["كود", "اختبار", "تست", "unit"]
+image: /examples/code-test-01.jpg
 tested: false
 updated: 2026-12-06
 featured: false

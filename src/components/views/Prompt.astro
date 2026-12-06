@@ -26,9 +26,20 @@ const dialEn: Record<string,string> = { msa:'MSA', egyptian:'Egyptian', gulf:'Gu
   <div class="panel">
     <div class="copybar">
       <button class="btn" id="copybtn">{t(lang,'copy')}</button>
-      {d.variables.length > 0 && <button class="btn ghost" id="fillbtn">{t(lang,'fill')}</button>}
+      {d.variables.length > 0 && <button class="btn ghost" id="fillbtn" aria-expanded="false">{t(lang,'fill')}</button>}
       <span class="hint">{t(lang,'copyHint')}</span>
     </div>
+    {d.variables.length > 0 && (
+      <div class="fillpanel" id="fillpanel" hidden>
+        {d.variables.map((v: any) => (
+          <label class="frow">
+            <span class="fname lat">{v.name}</span>
+            <input type="text" data-var={v.name} placeholder={v.label} autocomplete="off" />
+          </label>
+        ))}
+        <div class="frow end"><button class="btn ghost" id="fillclear">{t(lang,'clear')}</button></div>
+      </div>
+    )}
     <div class="pbody" id="promptbody"><Content /></div>
   </div>
   <aside data-pagefind-ignore>
@@ -45,7 +56,9 @@ const dialEn: Record<string,string> = { msa:'MSA', egyptian:'Egyptian', gulf:'Gu
     ) : (
       <div class="panel box" style="margin-bottom:16px">
         <h4>{t(lang,'example')}</h4>
-        <p style="font-size:14px;color:var(--warn)">{t(lang,'untested')}</p>
+        {d.image && <div class="eximg"><img src={import.meta.env.BASE_URL + d.image.slice(1)} alt="" width="1200" height="800" /></div>}
+        {d.image && <p class="cap">{t(lang,'illustrative')}</p>}
+        <p style="font-size:13px;color:var(--warn);margin-top:8px">{t(lang,'untested')}</p>
       </div>
     )}
     {d.variables.length > 0 && (
@@ -73,10 +86,51 @@ const dialEn: Record<string,string> = { msa:'MSA', egyptian:'Egyptian', gulf:'Gu
 <script type="text/plain" id="rawprompt" set:html={raw}></script>
 <script is:inline define:vars={{ thanks: t(lang,'thanks'), copied: t(lang,'copied') }}>
   const rawEl = document.getElementById('rawprompt');
+  const fillBtn = document.getElementById('fillbtn');
+  const fillPanel = document.getElementById('fillpanel');
+  const bodyEl = document.getElementById('promptbody');
+  const values = {};
+  const originals = new Map();
+  if (bodyEl) {
+    const w = document.createTreeWalker(bodyEl, NodeFilter.SHOW_TEXT);
+    let n; while ((n = w.nextNode())) originals.set(n, n.nodeValue);
+  }
+  const filled = () => {
+    let t = rawEl ? (rawEl.textContent || '') : '';
+    for (const [k, v] of Object.entries(values)) {
+      if (v && v.trim()) t = t.replace(new RegExp('\\{\\{\\s*' + k + '\\s*\\}\\}', 'g'), v.trim());
+    }
+    return t;
+  };
+  const paint = () => {
+    for (const [node, orig] of originals) {
+      let t = orig;
+      for (const [k, v] of Object.entries(values)) {
+        if (v && v.trim()) t = t.replace(new RegExp('\\{\\{\\s*' + k + '\\s*\\}\\}', 'g'), v.trim());
+      }
+      node.nodeValue = t;
+    }
+  };
+  if (fillBtn && fillPanel) {
+    fillBtn.addEventListener('click', () => {
+      const open = fillPanel.hidden;
+      fillPanel.hidden = !open;
+      fillBtn.setAttribute('aria-expanded', String(open));
+      if (open) { const first = fillPanel.querySelector('input'); first && first.focus(); }
+    });
+    fillPanel.querySelectorAll('input[data-var]').forEach((inp) => {
+      inp.addEventListener('input', () => { values[inp.dataset.var] = inp.value; paint(); });
+    });
+    const clr = document.getElementById('fillclear');
+    clr && clr.addEventListener('click', () => {
+      fillPanel.querySelectorAll('input[data-var]').forEach((i) => { i.value = ''; values[i.dataset.var] = ''; });
+      paint();
+    });
+  }
   const btn = document.getElementById('copybtn');
   const label0 = btn ? btn.textContent : '';
   btn && btn.addEventListener('click', async () => {
-    const text = rawEl.textContent || '';
+    const text = filled();
     try { await navigator.clipboard.writeText(text); } catch (e) {
       const r = document.createRange(); r.selectNodeContents(rawEl); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
     }

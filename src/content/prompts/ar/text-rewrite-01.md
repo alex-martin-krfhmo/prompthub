@@ -12,6 +12,7 @@ variables:
   - { name: text, label: "النص", example: "النص الأصلي", required: true }
   - { name: audience, label: "الجمهور", example: "مبتدئ", required: true }
 tags: ["إعادة صياغة", "تبسيط", "نبرة", "نص"]
+image: /examples/text-rewrite-01.jpg
 tested: false
 updated: 2026-12-06
 featured: false

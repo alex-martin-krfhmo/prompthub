@@ -11,6 +11,7 @@ dialect: egyptian
 variables:
   - { name: code, label: "الكود", example: "الكود", required: true }
 tags: ["كود", "شرح", "تعلم", "قراءة"]
+image: /examples/code-explain-01.jpg
 tested: false
 updated: 2026-12-06
 featured: false

@@ -11,6 +11,7 @@ dialect: egyptian
 variables:
   - { name: idea, label: "الفكرة", example: "أخطاء المبتدئين", required: true }
 tags: ["كاروسيل", "سوشيال", "إنستجرام", "محتوى"]
+image: /examples/mkt-social-carousel-01.jpg
 tested: false
 updated: 2026-12-06
 featured: false

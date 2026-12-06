@@ -12,6 +12,7 @@ variables:
   - { name: product, label: "المنتج", example: "زجاجة عطر صغيرة", required: true }
   - { name: surface, label: "السطح", example: "خشب بلوط فاتح", required: false }
 tags: ["منتج", "برودكت", "تصوير", "خشب", "product"]
+image: /examples/img-product-wood-01.jpg
 tested: false
 updated: 2026-12-06
 rank: 7

@@ -12,6 +12,7 @@ variables:
   - { name: city, label: "المدينة", example: "القاهرة", required: false }
   - { name: mood, label: "المزاج", example: "حنين ووحدة", required: false }
 tags: ["سينمائي", "شارع", "مطر", "نيون", "cinematic"]
+image: /examples/img-cinematic-street-01.jpg
 tested: false
 updated: 2026-12-06
 rank: 17

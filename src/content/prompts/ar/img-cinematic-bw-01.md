@@ -11,6 +11,7 @@ dialect: msa
 variables:
   - { name: subject, label: "الشخص", example: "امرأة في الثلاثين", required: true }
 tags: ["بورتريه", "أبيض وأسود", "تباين", "تحريري"]
+image: /examples/img-cinematic-bw-01.jpg
 tested: false
 updated: 2026-12-06
 featured: false

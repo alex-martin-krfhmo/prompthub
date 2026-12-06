@@ -11,6 +11,7 @@ dialect: egyptian
 variables:
   - { name: topic, label: "الموضوع", example: "تنظيم الوقت", required: true }
 tags: ["ريل", "فيديو", "خطاف", "عمودي", "reel"]
+image: /examples/video-reel-hook-01.jpg
 tested: false
 updated: 2026-12-06
 rank: 2

@@ -12,6 +12,7 @@ variables:
   - { name: show, label: "اسم البودكاست", example: "الحلقة الصفر", required: true }
   - { name: topic, label: "الموضوع", example: "البداية من الصفر", required: true }
 tags: ["بودكاست", "مقدمة", "صوت", "حلقة"]
+image: /examples/audio-podcast-intro-01.jpg
 tested: false
 updated: 2026-12-06
 rank: 15

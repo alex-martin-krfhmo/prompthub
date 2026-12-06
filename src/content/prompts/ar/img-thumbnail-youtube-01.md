@@ -12,6 +12,7 @@ variables:
   - { name: topic, label: "الموضوع", example: "شرح أداة", required: true }
   - { name: text, label: "النص", example: "أسهل طريقة", required: true }
 tags: ["ثامبنيل", "يوتيوب", "تباين", "مصغرات", "thumbnail"]
+image: /examples/img-thumbnail-youtube-01.jpg
 tested: false
 updated: 2026-12-06
 rank: 13

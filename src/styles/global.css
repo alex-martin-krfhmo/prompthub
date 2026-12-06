@@ -133,3 +133,23 @@ footer.site{margin-top:auto; border-top:1px solid var(--line); background:var(--
 .crumbs a{color:inherit}
 
 .nores{color:var(--muted);font-size:15px;padding:8px 0}
+
+/* fill variables panel */
+.fillpanel{border-top:1px solid var(--line);padding:14px 18px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.fillpanel[hidden]{display:none}
+.frow{display:flex;flex-direction:column;gap:5px;font-size:13px}
+.frow.end{grid-column:1/-1;flex-direction:row;justify-content:flex-end}
+.fname{color:var(--muted);font-size:12px;letter-spacing:.02em}
+.fillpanel input{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14px;color:var(--ink)}
+.fillpanel input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+@media(max-width:640px){.fillpanel{grid-template-columns:1fr}}
+
+/* imagery */
+.card .thumb{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:12px;display:block;background:#EDE7DC}
+.catcover{width:100%;max-height:260px;object-fit:cover;border-radius:14px;margin:16px 0 18px;display:block}
+.panel .cap{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+
+/* copy bar must not squeeze buttons on small screens */
+.copybar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.copybar .btn{flex:0 0 auto;white-space:nowrap}
+.copybar .hint{flex:1 1 140px;min-width:120px}

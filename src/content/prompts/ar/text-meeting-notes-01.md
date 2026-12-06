@@ -11,6 +11,7 @@ dialect: egyptian
 variables:
   - { name: notes, label: "الملاحظات", example: "ملاحظات الاجتماع", required: true }
 tags: ["محضر", "اجتماع", "مهام", "ملاحظات"]
+image: /examples/text-meeting-notes-01.jpg
 tested: false
 updated: 2026-12-06
 rank: 16

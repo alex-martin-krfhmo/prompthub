@@ -8,6 +8,7 @@ const dial: Record<string,string> = { msa:'فصحى', egyptian:'مصري', gulf:
 const dialEn: Record<string,string> = { msa:'MSA', egyptian:'Egyptian', gulf:'Gulf', levantine:'Levantine', maghrebi:'Maghrebi', any:'Any' };
 ---
 <a class="card" href={localizePath(`/prompts/${d.id}/`, lang)}>
+  {d.image && <img class="thumb" src={import.meta.env.BASE_URL + d.image.slice(1)} alt="" loading="lazy" width="640" height="400" />}
   <div class="top">
     <span class="badge">{lang === 'ar' ? cat.ar : cat.en}</span>
     <span class="badge alt">{lang === 'ar' ? dial[d.dialect] : dialEn[d.dialect]}</span>

@@ -12,6 +12,7 @@ variables:
   - { name: meeting, label: "الاجتماع", example: "مراجعة عرض السعر", required: true }
   - { name: next, label: "الخطوة التالية", example: "إرسال النسخة النهائية", required: true }
 tags: ["ايميل", "متابعة", "اجتماع", "بريد"]
+image: /examples/text-email-followup-01.jpg
 tested: false
 updated: 2026-12-06
 rank: 3
