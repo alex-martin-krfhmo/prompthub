@@ -12,10 +12,10 @@ if (tool) list = list.filter(p => p.data.tools.includes(tool));
 const toolKeys = ['gemini','chatgpt','grok','midjourney','veo','elevenlabs'];
 ---
 <div class="wrap cathead">
-  <div class="crumbs"><a href={localizePath('/', lang)}>{t(lang,'home')}</a> / <b>{lang==='ar' ? cat.ar : cat.en}</b></div>
+  <div class="crumbs" data-pagefind-ignore><a href={localizePath('/', lang)}>{t(lang,'home')}</a> / <b>{lang==='ar' ? cat.ar : cat.en}</b></div>
   <h1>{lang==='ar' ? 'برومبتات ' + cat.ar : cat.en + ' prompts'}</h1>
   <p>{lang==='ar' ? cat.descAr : cat.descEn}</p>
-  <div class="filters">
+  <div class="filters" data-pagefind-ignore>
     <span class="flabel">{t(lang,'tool')}</span>
     <a class="chip" class:list={[{on: !tool}]} href={localizePath(`/categories/${category}/`, lang)}>{t(lang,'all')}</a>
     {toolKeys.map(k => <a class="chip" class:list={[{on: tool===k}]} href={localizePath(`/categories/${category}/?tool=${k}`, lang)}>{k}</a>)}

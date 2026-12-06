@@ -21,8 +21,14 @@
 - **لا نشر بعد**: يحتاج مستودع GitHub عام + تفعيل Pages (قرار المستخدم).
 - صفحات التصنيفات: التوزيع 25% للصور، داخل سقف 30%.
 
+## منشور
+
+- الموقع لايف على https://alex-martin-krfhmo.github.io/prompthub/ (مستودع عام: alex-martin-krfhmo/prompthub، GitHub Pages عبر Actions).
+- الإعدادات: SITE_URL=https://alex-martin-krfhmo.github.io، BASE_PATH=/prompthub/.
+- أي تعديل: commit + push على main → نشر تلقائي.
+
 ## الخطوة التالية
 
-1. المستخدم ينشئ مستودع `prompthub` عامًا ويدفع الكود ويفعّل Pages (خطوات README).
+1. (تم) النشر على GitHub Pages.
 2. تجربة البرومبتات واحدة واحدة وتحديث `tested: true` مع مثال مخرج حقيقي.
 3. ترجمة أفضل 10 برومبتات إلى الإنجليزية.
