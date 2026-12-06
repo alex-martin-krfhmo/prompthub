@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+import { t, languages } from '../i18n/ui';
+import { localizePath, stripLang, stripBase } from '../i18n/utils';
+const { lang = 'ar', title, description, bodyClass = '', altHref } = Astro.props as any;
+const dir = lang === 'ar' ? 'rtl' : 'ltr';
+const other = lang === 'ar' ? 'en' : 'ar';
+const here = stripBase(stripLang(Astro.url.pathname));
+const hasAlt = altHref !== null;
+const otherHref = altHref === null ? localizePath('/', other) : (altHref ?? localizePath(here, other));
+const nav = [
+  { href: localizePath('/categories/image/', lang), label: t(lang, 'categories') },
+  { href: localizePath('/top/', lang), label: t(lang, 'top') },
+  { href: localizePath('/start/', lang), label: t(lang, 'start') },
+  { href: localizePath('/about/', lang), label: t(lang, 'about') },
+];
+const canon = new URL(Astro.url.pathname, Astro.site ?? 'https://example.com').href;
+---
+<!doctype html>
+<html lang={lang} dir={dir}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canon} />
+  {hasAlt && <link rel="alternate" hreflang="ar" href={new URL(localizePath(here, 'ar'), Astro.site ?? 'https://example.com').href} />}
+  {hasAlt && <link rel="alternate" hreflang="en" href={new URL(otherHref, Astro.site ?? 'https://example.com').href} />}
+  <link rel="alternate" hreflang="x-default" href={new URL(localizePath(here, 'ar'), Astro.site ?? 'https://example.com').href} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:locale" content={lang === 'ar' ? 'ar_EG' : 'en_US'} />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href={import.meta.env.BASE_URL + "favicon.svg"} type="image/svg+xml" />
+</head>
+<body class={bodyClass}>
+  <header class="site" data-pagefind-ignore><div class="wrap hrow">
+    <a class="brand" href={localizePath('/', lang)}><span class="mark">p</span>{t(lang, 'siteName')}</a>
+    <nav class="main">{nav.map(n => <a href={n.href}>{n.label}</a>)}</nav>
+    <div class="end"><a class="langpill" href={otherHref}>{lang === 'ar' ? <><b>العربية</b> · EN</> : <>AR · <b>English</b></>}</a></div>
+  </div></header>
+  <main data-pagefind-body><slot /></main>
+  <footer class="site" data-pagefind-ignore><div class="wrap frow">
+    <span>{t(lang, 'rights')}</span>
+    <span class="sp">{t(lang, 'zeroCost')}</span>
+  </div></footer>
+</body>
+</html>

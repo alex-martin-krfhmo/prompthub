@@ -1,0 +1,17 @@
+---
+const { lang } = Astro.props as any;
+const L = (ar: string, en: string) => lang === 'ar' ? ar : en;
+---
+<div class="wrap cathead">
+  <h1>{L('عن الموقع وسياسة الاستخدام','About and usage policy')}</h1>
+  <p>{L('مكتبة برومبتات عربية، المحتوى فيها مكتوب لنا ومجرّب على نماذج معروفة.','An Arabic prompt library. The content is written for this site and tested on named models.')}</p>
+</div>
+<section class="block"><div class="wrap">
+  <div class="panel pbody" style="max-width:760px">
+    <div class="sec"><div class="lab">{L('مين ورا الموقع','Who runs it')}</div><p>{L('مشروع فردي. مفيش شركة وراه ولا فريق محتوى، وكل برومبت مكتوب ومراجع يدويًا.','An independent project. No company behind it and no content team; every prompt is written and reviewed by hand.')}</p></div>
+    <div class="sec"><div class="lab">{L('مصدر المحتوى','Where the content comes from')}</div><p>{L('كل برومبت مكتوب من الصفر. لا ننسخ نصوص أو تصاميم من مكتبات تانية، وأي تشابه في الشكل العام مقصود لأنه شكل السوق لا نسخ محتوى.','Every prompt is written from scratch. We do not copy text or design from other libraries.')}</p></div>
+    <div class="sec"><div class="lab">{L('سياسة الاستخدام','Usage policy')}</div><p>{L('تنسخ البرومبتات وتستخدمها في شغلك، تجاري أو شخصي، بلا إذن. ممنوع إعادة نشر المكتبة كما هي أو بيعها كمكتبة.','Copy and use the prompts in your work, commercial or personal, without asking. Do not republish the library as a whole or resell it as a library.')}</p></div>
+    <div class="sec"><div class="lab">{L('حقوق المخرجات','Output rights')}</div><p>{L('المخرجات ملكك أنت، وتخضع لشروط الأداة اللي استخدمتها. إحنا مش بنضمن نتيجة، وبنقولك إزاي تحكم عليها بنفسك.','Outputs are yours, under the terms of the tool you used. We do not promise a result; we tell you how to judge one.')}</p></div>
+    <div class="sec"><div class="lab">{L('الخصوصية','Privacy')}</div><p>{L('مفيش حسابات ولا كوكيز ولا تتبع شخصي. تفضيل اللغة بس محفوظ في متصفحك.','No accounts, no cookies, no personal tracking. Only your language preference is stored in your browser.')}</p></div>
+  </div>
+</div></section>

@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import { categories } from '../../data/categories';
+import { t } from '../../i18n/ui';
+import { localizePath } from '../../i18n/utils';
+import PromptCard from '../PromptCard.astro';
+const { lang, category, tool = '' } = Astro.props as any;
+const cat = categories[category as keyof typeof categories];
+let list = (await getCollection('prompts', ({ data }) => data.lang === lang && data.category === category))
+  .sort((a,b) => +new Date(b.data.updated) - +new Date(a.data.updated));
+if (tool) list = list.filter(p => p.data.tools.includes(tool));
+const toolKeys = ['gemini','chatgpt','grok','midjourney','veo','elevenlabs'];
+---
+<div class="wrap cathead">
+  <div class="crumbs"><a href={localizePath('/', lang)}>{t(lang,'home')}</a> / <b>{lang==='ar' ? cat.ar : cat.en}</b></div>
+  <h1>{lang==='ar' ? 'برومبتات ' + cat.ar : cat.en + ' prompts'}</h1>
+  <p>{lang==='ar' ? cat.descAr : cat.descEn}</p>
+  <div class="filters">
+    <span class="flabel">{t(lang,'tool')}</span>
+    <a class="chip" class:list={[{on: !tool}]} href={localizePath(`/categories/${category}/`, lang)}>{t(lang,'all')}</a>
+    {toolKeys.map(k => <a class="chip" class:list={[{on: tool===k}]} href={localizePath(`/categories/${category}/?tool=${k}`, lang)}>{k}</a>)}
+  </div>
+</div>
+<section class="block"><div class="wrap">
+  <div class="shead"><h2>{list.length} {t(lang,'promptCount')}</h2><span class="more">{t(lang,'sortNew')}</span></div>
+  <div class="grid">{list.map(e => <PromptCard entry={e} lang={lang} />)}</div>
+</div></section>

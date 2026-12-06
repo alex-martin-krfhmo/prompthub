@@ -1,0 +1,94 @@
+---
+import { render } from 'astro:content';
+import { categories } from '../../data/categories';
+import { t } from '../../i18n/ui';
+import { localizePath } from '../../i18n/utils';
+const { entry, lang, related = [] } = Astro.props as any;
+const d = entry.data;
+const cat = categories[d.category as keyof typeof categories];
+const { Content } = await render(entry);
+const raw = entry.body ?? '';
+const dial: Record<string,string> = { msa:'فصحى', egyptian:'مصري', gulf:'خليجي', levantine:'شامي', maghrebi:'مغربي', any:'أي لهجة' };
+const dialEn: Record<string,string> = { msa:'MSA', egyptian:'Egyptian', gulf:'Gulf', levantine:'Levantine', maghrebi:'Maghrebi', any:'Any' };
+---
+<div class="wrap">
+  <div class="crumbs" data-pagefind-ignore><a href={localizePath('/', lang)}>{t(lang,'home')}</a> / <a href={localizePath(`/categories/${d.category}/`, lang)}>{lang==='ar'?cat.ar:cat.en}</a> / <b>{d.title}</b></div>
+  <h1 class="ptitle">{d.title}</h1>
+  <div class="pmeta" data-pagefind-ignore>
+    <span class="chip">{lang==='ar'?cat.ar:cat.en}</span>
+    <span class="chip">{lang==='ar'?dial[d.dialect]:dialEn[d.dialect]}</span>
+    {d.tools.map((x: any) => <span class="chip lat">{x}</span>)}
+    <span class="chip">{t(lang,'updated')} <span class="lat">{new Date(d.updated).toISOString().slice(0,10)}</span></span>
+  </div>
+  <p class="psum">{d.summary}</p>
+</div>
+<div class="wrap two">
+  <div class="panel">
+    <div class="copybar">
+      <button class="btn" id="copybtn">{t(lang,'copy')}</button>
+      {d.variables.length > 0 && <button class="btn ghost" id="fillbtn">{t(lang,'fill')}</button>}
+      <span class="hint">{t(lang,'copyHint')}</span>
+    </div>
+    <div class="pbody" id="promptbody"><Content /></div>
+  </div>
+  <aside>
+    {d.example ? (
+      <div class="panel box" style="margin-bottom:16px">
+        <h4>{t(lang,'example')}</h4>
+        <div class="eximg"><img src={d.example.outputPath} alt={t(lang,'example')} /></div>
+        <div class="facts" style="margin-top:14px">
+          <div><span class="k">{t(lang,'testedOn')}</span><span class="lat">{d.example.model} {d.example.version}</span></div>
+          <div><span class="k">{t(lang,'updated')}</span><span class="lat">{new Date(d.example.date).toISOString().slice(0,10)}</span></div>
+          <div><span class="k">{t(lang,'settings')}</span><span>{d.example.settings}</span></div>
+        </div>
+      </div>
+    ) : (
+      <div class="panel box" style="margin-bottom:16px">
+        <h4>{t(lang,'example')}</h4>
+        <p style="font-size:14px;color:var(--warn)">{t(lang,'untested')}</p>
+      </div>
+    )}
+    {d.variables.length > 0 && (
+      <div class="panel box" style="margin-bottom:16px">
+        <h4>{t(lang,'variables')}</h4>
+        <div class="facts">
+          {d.variables.map((v: any) => <div><span class="k lat">{v.name}</span><span>{v.label}</span></div>)}
+        </div>
+      </div>
+    )}
+    <div class="panel" style="margin-bottom:16px">
+      <div class="box"><h4>{t(lang,'worked')}</h4>
+        <div style="display:flex;gap:8px"><button class="btn ghost" data-fb="yes">{t(lang,'yes')}</button><button class="btn ghost" data-fb="no">{t(lang,'no')}</button></div>
+        <p id="fbmsg" style="font-size:13px;color:var(--accent);margin-top:8px"></p>
+      </div>
+    </div>
+    {related.length > 0 && (
+      <div class="panel">
+        <div class="box" style="padding-bottom:6px"><h4>{t(lang,'related')}</h4></div>
+        <div class="rel">{related.map((r:any) => <a href={localizePath(`/prompts/${r.data.id}/`, lang)}>{r.data.title}</a>)}</div>
+      </div>
+    )}
+  </aside>
+</div>
+<script type="text/plain" id="rawprompt" set:html={raw}></script>
+<script is:inline define:vars={{ thanks: t(lang,'thanks'), copied: t(lang,'copied') }}>
+  const rawEl = document.getElementById('rawprompt');
+  const btn = document.getElementById('copybtn');
+  const label0 = btn ? btn.textContent : '';
+  btn && btn.addEventListener('click', async () => {
+    const text = rawEl.textContent || '';
+    try { await navigator.clipboard.writeText(text); } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(rawEl); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+    btn.textContent = copied;
+    setTimeout(() => { btn.textContent = label0; }, 1500);
+    try {
+      const k = 'copies:' + location.pathname;
+      localStorage.setItem(k, String((parseInt(localStorage.getItem(k) || '0', 10) || 0) + 1));
+    } catch (e) {}
+  });
+  document.querySelectorAll('[data-fb]').forEach(b => b.addEventListener('click', () => {
+    const m = document.getElementById('fbmsg'); if (m) m.textContent = thanks;
+    try { localStorage.setItem('fb:' + location.pathname, b.dataset.fb); } catch (e) {}
+  }));
+</script>

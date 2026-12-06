@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Prompt from '../../components/views/Prompt.astro';
+export async function getStaticPaths() {
+  const all = await getCollection('prompts', ({ data }) => data.lang === 'ar');
+  return all.map(entry => ({ params: { slug: entry.data.id }, props: { entry } }));
+}
+const { entry } = Astro.props as any;
+const related = (await getCollection('prompts', ({ data }) => data.lang === 'ar' && data.category === entry.data.category && data.id !== entry.data.id))
+  .sort((a,b) => b.data.tags.filter((x:string) => entry.data.tags.includes(x)).length - a.data.tags.filter((x:string) => entry.data.tags.includes(x)).length)
+  .slice(0,3);
+---
+<Base lang="ar" altHref={null} title={`${entry.data.title} — prompthub`} description={entry.data.summary}>
+  <Prompt entry={entry} lang="ar" related={related} />
+</Base>

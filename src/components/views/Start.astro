@@ -1,0 +1,26 @@
+---
+import { t } from '../../i18n/ui';
+import { localizePath } from '../../i18n/utils';
+const { lang } = Astro.props as any;
+const steps = lang==='ar' ? [
+  ['انسخ البرومبت','اضغط «انسخ البرومبت» في صفحة البرومبت، والنص بيتنسخ زي ما هو بلا تنسيق.'],
+  ['عبّي المتغيرات','كل حاجة بين {{ }} متغير. استبدلها بقيمتك، ومتغيّرش أي كلمة تانية.'],
+  ['افهم الإعدادات','كل برومبت مكتوب معاه النموذج وإصداره والإعدادات اللي اتجرب بيها. لو غيّرت النموذج، النتيجة ممكن تختلف.'],
+  ['اقرأ معيار الجودة','آخر قسم في كل برومبت بيقولك إزاي تعرف إن الناتج صح، وإيه اللي تعمله لو مش صح.'],
+] : [
+  ['Copy the prompt','Press Copy prompt on any prompt page. The raw text is copied without formatting.'],
+  ['Fill the variables','Anything inside {{ }} is a variable. Replace it with your value and change nothing else.'],
+  ['Read the settings','Each prompt lists the model, its version and the settings it was tested with. A different model may give a different result.'],
+  ['Use the quality check','The last section of every prompt tells you how to judge the output and what to do if it misses.'],
+];
+---
+<div class="wrap cathead">
+  <div class="crumbs"><a href={localizePath('/', lang)}>{t(lang,'home')}</a> / <b>{t(lang,'start')}</b></div>
+  <h1>{lang==='ar' ? 'ابدأ هنا' : 'Start here'}</h1>
+  <p>{lang==='ar' ? 'أربع خطوات بس، وبعدها البرومبت يشتغل معاك.' : 'Four steps, then the prompt does its job.'}</p>
+</div>
+<section class="block"><div class="wrap">
+  <div class="grid">
+    {steps.map((s,i) => <div class="card"><div class="top"><span class="badge">{i+1}</span></div><h3>{s[0]}</h3><p>{s[1]}</p></div>)}
+  </div>
+</div></section>

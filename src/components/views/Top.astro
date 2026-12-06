@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import { t } from '../../i18n/ui';
+import { localizePath } from '../../i18n/utils';
+import PromptCard from '../PromptCard.astro';
+const { lang } = Astro.props as any;
+const list = (await getCollection('prompts', ({ data }) => data.lang === lang && !!data.rank))
+  .sort((a,b) => (a.data.rank! - b.data.rank!)).slice(0,20);
+---
+<div class="wrap cathead">
+  <div class="crumbs"><a href={localizePath('/', lang)}>{t(lang,'home')}</a> / <b>{t(lang,'top')}</b></div>
+  <h1>{lang==='ar' ? 'أفضل 20 برومبت' : 'Top 20 prompts'}</h1>
+  <p>{t(lang,'criteria')}: {lang==='ar' ? 'ترتيب تحريري تصاعديًا، ثم تاريخ التحديث تنازليًا، ثم المعرّف أبجديًا. لا يعتمد على تحليلات.' : 'Editorial rank ascending, then newest update, then id. No analytics involved.'}</p>
+</div>
+<section class="block"><div class="wrap">
+  <div class="grid">{list.map(e => <PromptCard entry={e} lang={lang} />)}</div>
+</div></section>

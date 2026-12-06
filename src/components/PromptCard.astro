@@ -1,0 +1,21 @@
+---
+import { categories } from '../data/categories';
+import { localizePath } from '../i18n/utils';
+const { entry, lang } = Astro.props as any;
+const d = entry.data;
+const cat = categories[d.category as keyof typeof categories];
+const dial: Record<string,string> = { msa:'فصحى', egyptian:'مصري', gulf:'خليجي', levantine:'شامي', maghrebi:'مغربي', any:'أي لهجة' };
+const dialEn: Record<string,string> = { msa:'MSA', egyptian:'Egyptian', gulf:'Gulf', levantine:'Levantine', maghrebi:'Maghrebi', any:'Any' };
+---
+<a class="card" href={localizePath(`/prompts/${d.id}/`, lang)}>
+  <div class="top">
+    <span class="badge">{lang === 'ar' ? cat.ar : cat.en}</span>
+    <span class="badge alt">{lang === 'ar' ? dial[d.dialect] : dialEn[d.dialect]}</span>
+  </div>
+  <h3>{d.title}</h3>
+  <p>{d.summary}</p>
+  <div class="foot">
+    <span>{d.tools[0]}</span>
+    <span class="sp lat">{new Date(d.updated).toISOString().slice(0,10)}</span>
+  </div>
+</a>

@@ -1,0 +1,11 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Category from '../../../components/views/Category.astro';
+import { categoryKeys, categories } from '../../../data/categories';
+export function getStaticPaths() { return categoryKeys.map(c => ({ params: { category: c } })); }
+const { category } = Astro.params as any;
+const cat = categories[category as keyof typeof categories];
+---
+<Base lang="en" title={`${cat.en} prompts — prompthub`} description={cat.descEn}>
+  <Category lang="en" category={category} tool={Astro.url.searchParams.get('tool') ?? ''} />
+</Base>

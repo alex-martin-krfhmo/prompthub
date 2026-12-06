@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import { categories, categoryKeys } from '../../data/categories';
+import { t } from '../../i18n/ui';
+import { localizePath } from '../../i18n/utils';
+import PromptCard from '../PromptCard.astro';
+const { lang } = Astro.props as any;
+const all = (await getCollection('prompts', ({ data }) => data.lang === lang))
+  .sort((a,b) => +new Date(b.data.updated) - +new Date(a.data.updated));
+const latest = all.slice(0,6);
+const ranked = all.filter(p => p.data.rank).sort((a,b) => (a.data.rank! - b.data.rank!)).slice(0,6);
+---
+<div class="wrap hero">
+  <div class="eyebrow">{all.length} {t(lang,'promptCount')}</div>
+  <h1 class="big">{lang==='ar' ? 'برومبتات عربية مجرّبة، تنسخها وتشتغل من أول مرة.' : 'Arabic prompts that work the first time you paste them.'}</h1>
+  <p class="lede">{lang==='ar' ? 'كل برومبت هنا مكتوب ببنية ثابتة: دور، مهمة، سياق، قواعد، شكل المخرج، ومعيار جودة. ومعه النموذج وإصداره وتاريخ التجربة وإعداداته.' : 'Every prompt follows a fixed structure: role, task, context, rules, output shape and a quality check, with the model, version, test date and settings beside it.'}</p>
+  <div class="search" id="search"><input class="q" type="search" placeholder={t(lang,'searchPh')} aria-label={t(lang,'search')} /><span class="kbd lat">/</span></div>
+  <div id="results" class="grid" style="margin-top:18px"></div>
+  <div class="chips">
+    <a class="chip on" href={localizePath('/', lang)}>{t(lang,'all')}</a>
+    {categoryKeys.map(k => <a class="chip" href={localizePath(`/categories/${k}/`, lang)}>{lang==='ar' ? categories[k].ar : categories[k].en}</a>)}
+  </div>
+</div>
+<section class="block"><div class="wrap">
+  <div class="shead"><h2>{t(lang,'latest')}</h2><a class="more" href={localizePath('/top/', lang)}>{t(lang,'allPrompts')} ←</a></div>
+  <div class="grid">{latest.map(e => <PromptCard entry={e} lang={lang} />)}</div>
+</div></section>
+{ranked.length > 0 && (
+<section class="block"><div class="wrap">
+  <div class="shead"><h2>{t(lang,'mostUsed')}</h2><a class="more" href={localizePath('/top/', lang)}>{t(lang,'top')} ←</a></div>
+  <div class="grid">{ranked.map(e => <PromptCard entry={e} lang={lang} />)}</div>
+</div></section>
+)}
+<script is:inline define:vars={{ base: import.meta.env.BASE_URL, lang: lang }}>
+  const input = document.querySelector('#search input');
+  const box = document.querySelector('#results');
+  const emptyMsg = lang === 'ar' ? 'مفيش نتائج مطابقة. جرّب كلمة أبسط.' : 'No matches. Try a simpler word.';
+  let pf = null;
+  const norm = (s) => s.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647');
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let timer;
+  input && input.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const q = norm(input.value.trim());
+      if (q.length < 2) { box.innerHTML = ''; return; }
+      try {
+        if (!pf) { pf = await import(base + 'pagefind/pagefind.js'); await pf.init(); }
+        const res = await pf.search(q, { language: lang });
+        const top = await Promise.all(res.results.slice(0, 6).map((r) => r.data()));
+        if (!top.length) { box.innerHTML = '<p class="nores">' + esc(emptyMsg) + '</p>'; return; }
+        box.innerHTML = top.map((r) => '<a class="card" href="' + esc(r.url) + '"><h3>' + esc((r.meta && r.meta.title) || r.url) + '</h3><p>' + esc((r.excerpt || '').replace(/<[^>]+>/g, '').slice(0, 110)) + '</p></a>').join('');
+      } catch (e) { box.innerHTML = '<p class="nores">' + esc(emptyMsg) + '</p>'; console.warn('search failed', e); }
+    }, 180);
+  });
+</script>
