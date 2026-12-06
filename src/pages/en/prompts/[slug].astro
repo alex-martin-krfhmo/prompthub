@@ -9,6 +9,6 @@ export async function getStaticPaths() {
 const { entry } = Astro.props as any;
 const related = (await getCollection('prompts', ({ data }) => data.lang === 'en' && data.category === entry.data.category && data.id !== entry.data.id)).slice(0,3);
 ---
-<Base lang="en" altHref={null} title={`${entry.data.title} — prompthub`} description={entry.data.summary}>
+<Base lang="en" title={`${entry.data.title} — prompthub`} description={entry.data.summary}>
   <Prompt entry={entry} lang="en" related={related} />
 </Base>

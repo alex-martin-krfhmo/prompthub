@@ -11,6 +11,6 @@ const related = (await getCollection('prompts', ({ data }) => data.lang === 'ar'
   .sort((a,b) => b.data.tags.filter((x:string) => entry.data.tags.includes(x)).length - a.data.tags.filter((x:string) => entry.data.tags.includes(x)).length)
   .slice(0,3);
 ---
-<Base lang="ar" altHref={null} title={`${entry.data.title} — prompthub`} description={entry.data.summary}>
+<Base lang="ar" title={`${entry.data.title} — prompthub`} description={entry.data.summary}>
   <Prompt entry={entry} lang="ar" related={related} />
 </Base>

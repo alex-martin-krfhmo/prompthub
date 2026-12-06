@@ -5,7 +5,7 @@ import { localizePath, stripLang, stripBase } from '../i18n/utils';
 const { lang = 'ar', title, description, bodyClass = '', altHref, indexable = true } = Astro.props as any;
 const dir = lang === 'ar' ? 'rtl' : 'ltr';
 const other = lang === 'ar' ? 'en' : 'ar';
-const here = stripBase(stripLang(Astro.url.pathname));
+const here = stripLang(stripBase(Astro.url.pathname));
 const hasAlt = altHref !== null;
 const otherHref = altHref === null ? localizePath('/', other) : (altHref ?? localizePath(here, other));
 const nav = [
@@ -25,7 +25,7 @@ const canon = new URL(Astro.url.pathname, Astro.site ?? 'https://example.com').h
   <meta name="description" content={description} />
   <link rel="canonical" href={canon} />
   {hasAlt && <link rel="alternate" hreflang="ar" href={new URL(localizePath(here, 'ar'), Astro.site ?? 'https://example.com').href} />}
-  {hasAlt && <link rel="alternate" hreflang="en" href={new URL(otherHref, Astro.site ?? 'https://example.com').href} />}
+  {hasAlt && <link rel="alternate" hreflang="en" href={new URL(localizePath(here, 'en'), Astro.site ?? 'https://example.com').href} />}
   <link rel="alternate" hreflang="x-default" href={new URL(localizePath(here, 'ar'), Astro.site ?? 'https://example.com').href} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
